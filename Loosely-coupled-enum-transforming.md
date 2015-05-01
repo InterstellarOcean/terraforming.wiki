@@ -27,7 +27,7 @@ public enum Reduced {
 
 	// Workaround for "illegal reference to static field from initializer" compilation error in constructor
 	private static class ReducedMap {
-			private static final EnumMap<Status, Reduced> values = new EnumMap<>(Status.class);
+		private static final EnumMap<Status, Reduced> values = new EnumMap<>(Status.class);
 	}
 
 	static {
@@ -50,7 +50,7 @@ Above example uses typical enum translation using map.
 
 There are some significant enhancements, however:
 
-1. Map container is wrapped with additional static class. That enables referencing the map from constructor, and allows keeping the code straightforward and clean.
+1. Map container is wrapped with additional static class. That enables referencing the map from constructor, and allows keeping the code straightforward and clean. Note this is done without compromising information hiding principle.
 1. Static initializer calls `assertAllMapped` method that verifies mapping completeness. The method will throw when domain enum has been extended with new instance for which mapping in missed in REST enum, for example.
 1. In constructor the enum instance mapping is added to the map. Additionally all required safety checks are performed to keep code robust.
 
