@@ -5,5 +5,9 @@ Terraforming project provides utility supporting safe enum transforming and mapp
 * Safe, concise and clean loosely-coupled enum transforming
 * String to enum transforming / mapping made right
 
-Check unit test sources for detailed examples
+## Guide
+Check out guide to safe enum transforming:
+[[Simple tightly coupled enum transforming]]
+
+See also unit test sources for detailed examples
 https://github.com/InterstellarOcean/terraforming/tree/master/src/test/java/org/interstellarocean/terraforming
