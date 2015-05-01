@@ -2,45 +2,49 @@
 
 Domain model enum. Note domain tier can't reference REST tier. Otherwise it would be easy! :O)
 
-	public enum Status {
+```java
+public enum Status {
 
-		NEW,
-		RUNNING,
-		ADVANCED,
-		FINISHED;
+	NEW,
+	RUNNING,
+	ADVANCED,
+	FINISHED;
 
-	}
+}
+```
 
 REST model enum. REST can reference domain, and uses map for translation from domain.
 
-	import static org.interstellarocean.terraforming.util.EnumInitUtil.assertAllMapped;
-	import static org.interstellarocean.terraforming.util.EnumInitUtil.safeMap;
+```java
+import static org.interstellarocean.terraforming.util.EnumInitUtil.assertAllMapped;
+import static org.interstellarocean.terraforming.util.EnumInitUtil.safeMap;
 
-	public enum Reduced {
+public enum Reduced {
 
-		STATIC	(of(NEW, FINISHED)),
-		DYNAMIC	(range(RUNNING, ADVANCED)),
-		;
+	STATIC	(of(NEW, FINISHED)),
+	DYNAMIC	(range(RUNNING, ADVANCED)),
+	;
 
-		// Workaround for "illegal reference to static field from initializer" compilation error in constructor
-		private static class ReducedMap {
-				private static final EnumMap<Status, Reduced> values = new EnumMap<>(Status.class);
-		}
-
-		static {
-			// Required to guarantee safety
-			assertAllMapped(ReducedMap.values);
-		}
-
-		private Reduced(EnumSet<Status> statuses) {
-			safeMap(this).from(statuses).withStore(ReducedMap.values);
-		}
-
-		public static Reduced valueOf(Status status) {
-			return ReducedMap.values.get(status);
-		}
-
+	// Workaround for "illegal reference to static field from initializer" compilation error in constructor
+	private static class ReducedMap {
+			private static final EnumMap<Status, Reduced> values = new EnumMap<>(Status.class);
 	}
+
+	static {
+		// Required to guarantee safety
+		assertAllMapped(ReducedMap.values);
+	}
+
+	private Reduced(EnumSet<Status> statuses) {
+		safeMap(this).from(statuses).withStore(ReducedMap.values);
+	}
+
+	public static Reduced valueOf(Status status) {
+		return ReducedMap.values.get(status);
+	}
+
+}
+```
 
 Above example uses typical enum translation using map.
 
