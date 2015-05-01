@@ -1,0 +1,33 @@
+Tightly-coupled enum transforming is easy, there is a little to add to make that safe for runtime. For one-to-one mapping it's enough to ensure you won't pass null to the constructor (see the example below). Remember to add an unit test that initializes your enum and you are safe for runtime.
+
+	import static org.interstellarocean.terraforming.util.EnumInitUtil.nullMappingError;
+
+	public enum Status {
+
+		NEW		(STATIC),
+		RUNNING	(DYNAMIC),
+		ADVANCED(DYNAMIC),
+		FINISHED(STATIC),
+		;
+
+		public enum Reduced {
+			STATIC,
+			DYNAMIC;
+		}
+
+		private final Reduced reduced;
+
+		private Status(Reduced reduced) {
+			this.reduced = ofNullable(reduced)
+					.orElseThrow(nullMappingError(this));
+		}
+
+		public Reduced asReduced() {
+			return reduced;
+		}
+
+	}
+
+Note the constructor implementation. It will throw `AssertionError` for null argument. Throwing an error is safer in case any bug would sneak out to the runtime, it will then fail fast more surely than exceptions that may be caught.
+
+Continue to [[Loosely-coupled enum transforming]]
