@@ -1,4 +1,4 @@
-[[Simple tightly-coupled enum transforming]] is often unsuitable for well-designed tiered system where tier dependencies are unidirectional and strictly controlled. Transforming independent enums can be unsafe, especially when reducing number of enum instances, and when only reduced enum may reference the source enum. That is the case when REST model uses reduced number of instances comparing to the domain model enum.
+[[Simple tightly-coupled enum transforming]] is often unsuitable for well-designed tiered system where tier dependencies are unidirectional and strictly controlled. That is also true for other libraries enums that can't be modified. Transforming independent enums can be unsafe, especially when reducing number of enum instances, and when only the reduced enum may reference the source enum. That is the case when REST model uses reduced number of instances comparing to the domain model enum.
 
 Domain model enum. Note domain tier can't reference REST tier. Otherwise it would be easy! :O)
 
