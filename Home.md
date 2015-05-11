@@ -1,8 +1,17 @@
 Welcome to the terraforming wiki!
 
 ## Latest news
+
+### Terraforming 0.2 released!
+##### May 11, 2015
+Added API supporting various reflection model transformer libraries.
+
+Check out the test/examples to see how easy it is to adopt a library and later change implementation effortless.
+
+Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.1%7Cjar)
+
 ### Terraforming 0.1 released!
+##### May 1, 2015
 This version includes safe enum transforming and standard programmatic model transformer interfaces.
 
-Available in maven central repository:
-http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.1%7Cjar
+Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.1%7Cjar)
