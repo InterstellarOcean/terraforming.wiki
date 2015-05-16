@@ -1,3 +1,4 @@
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.interstellarocean/terraforming/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.interstellarocean/terraforming)
 ## Latest news
 
 ### Terraforming 0.2 released!
