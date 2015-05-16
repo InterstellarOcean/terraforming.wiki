@@ -1,10 +1,11 @@
-`String` to `Enum` transforming is already supported by the `Enum.valueOf(String)` method, and its excellent replacement [`Enums.getIfPresent(Class,String)`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Enums.html#getIfPresent(java.lang.Class,%20java.lang.String)) from [Guava](http://code.google.com/p/guava-libraries/wiki/GuavaExplained) library.
-However implementing such transformation may be done in a unsafe way. To be sure that string-enum mappings are correct and complete, a construct described below may be used. 
+Typical `String` to `Enum` transforming uses `Enum.valueOf(String)` method, or its excellent replacement [`Enums.getIfPresent(Class,String)`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Enums.html#getIfPresent(java.lang.Class,%20java.lang.String)) from [Guava](http://code.google.com/p/guava-libraries/wiki/GuavaExplained) library.
+But often above are not sufficient, and use of string-to-enum map is required. However implementing transformation using map may be done in a unsafe way. To be sure that string-enum mappings are correct and complete, a construct described below may be used. 
 
 The example below use enum mapping to provide alternate enum names.  
 `Status.lenientValueOf(String)` should be used as an replacement of `Enum.valueOf(String)`.
 
 ```java
+import static java.util.Optional.ofNullable;
 import static org.interstellarocean.terraforming.util.EnumInitUtil.safeMap;
 
 public enum Status {
@@ -45,7 +46,15 @@ public enum Status {
 }
 ```
 
-Note enum constant declarations, strings are the alternate names of enums meant to be accepted when transforming from string. 
+Please note the following:
+
+1. The enum constant declarations. Strings are the alternate names of enums meant to be accepted when transforming from string.
+1. To make mapping safe, it is required to provide non-empty alternate names list for every enum constant. No empty list nor `null` values are accepted.  
+However that verification may be explicitly waived if needed [#2](../issues/2). See also below.
+1. `NONE` constant value seems to be left without an alternate name(s). That would mean it's not possible to transform to that value. But thanks to use of optional `includeSelf` method, a constant provides itself's name as a mapped name.
+1. `EMPTY` constant is mapped from an empty string. Depending on the need that may be correct, but otherwise should be avoided as unclean in favor of an empty mapping [#2](../issues/2).
+
+See a [unit test](../tree/master/src/test/java/org/interstellarocean/terraforming/lenient/LenientTest.java) that illustrates use of above implementation.
 
 Ensure you write a test that initializes the enum to make all above verification to work for you before you run into production.
 
