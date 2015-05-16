@@ -18,3 +18,6 @@ Available in [Maven Central Repository](http://search.maven.org/#artifactdetails
 # About
 This project is part of Interstellar Ocean Systems organization 
 <http://interstellarocean.org/>
+
+See also:
+<https://en.wikipedia.org/wiki/Terraforming>
