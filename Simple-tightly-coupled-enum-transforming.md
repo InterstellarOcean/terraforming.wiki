@@ -30,6 +30,6 @@ public enum Status {
 }
 ```
 
-Note the constructor implementation. It will throw `AssertionError` for null argument. Throwing an error is safer in case any bug would sneak out to the runtime, it will then fail fast more surely than exceptions that may be caught.
+Note the constructor implementation. It will throw `AssertionError` for null argument. Throwing an error is safer in case any bug would sneak out to the runtime, it will then fail fast more surely than when throwing exceptions that may be caught.
 
 Continue to [[Loosely-coupled enum transforming]]
