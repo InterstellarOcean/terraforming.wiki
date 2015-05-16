@@ -1,5 +1,3 @@
-Welcome to the terraforming wiki!
-
 ## Latest news
 
 ### Terraforming 0.2 released!
