@@ -1,5 +1,5 @@
 Typical `String` to `Enum` transforming uses `Enum.valueOf(String)` method, or its excellent replacement [`Enums.getIfPresent(Class,String)`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Enums.html#getIfPresent(java.lang.Class,%20java.lang.String)) from [Guava](http://code.google.com/p/guava-libraries/wiki/GuavaExplained) library.
-But often above are not sufficient, and use of string-to-enum map is required. However implementing transformation using map may be done in a unsafe way. To be sure that string-enum mappings are correct and complete, a construct described below may be used. 
+But often above are not sufficient, and use of string-to-enum map is required. However implementing transformation using map may be done in a unsafe way (e.g. missing mappings, duplicates, etc.). To be sure that string-enum mappings are correct and complete, a construct described below may be used. 
 
 The example below use enum mapping to provide alternate enum names.  
 `Status.lenientValueOf(String)` should be used as an replacement of `Enum.valueOf(String)`.
