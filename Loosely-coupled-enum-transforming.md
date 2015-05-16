@@ -1,6 +1,7 @@
-[[Simple tightly-coupled enum transforming]] is often unsuitable for well-designed tiered system where tier dependencies are unidirectional and strictly controlled. That is also true for other libraries enums that can't be modified. Transforming independent enums can be unsafe, especially when reducing number of enum instances, and when only the reduced enum may reference the source enum. That is the case when REST model uses reduced number of instances comparing to the domain model enum.
+[[Simple tightly-coupled enum transforming]] is often unsuitable for well-designed tiered system where tier dependencies are unidirectional and strictly controlled. That is also true for other libraries' enums that can't be modified. Transforming independent enums can be unsafe, especially when reducing number of enum instances, and when only the reduced enum may reference the source enum. That is the case when REST model uses reduced number of instances comparing to the domain model enum.
 
-Domain model enum. Note domain tier can't reference REST tier. Otherwise it would be easy! :O)
+Below is a domain model enum example.  
+Note domain tier can't reference REST tier. Otherwise it would be easy! :O)
 
 ```java
 public enum Status {
@@ -13,7 +14,8 @@ public enum Status {
 }
 ```
 
-REST model enum. REST can reference domain, and uses map for translation from domain.
+REST model enum example.  
+REST can reference the domain, and uses map for translation from domain.
 
 ```java
 import static org.interstellarocean.terraforming.util.EnumInitUtil.assertAllMapped;
@@ -50,10 +52,10 @@ Above example uses typical enum translation using map.
 
 There are some significant enhancements, however:
 
-1. Map container is wrapped with additional static class. That enables referencing the map from constructor, and allows keeping the code straightforward and clean. Note this is done without compromising information hiding principle.
-1. Static initializer calls `assertAllMapped` method that verifies mapping completeness. The method will throw when domain enum has been extended with new instance for which mapping in missed in REST enum, for example.
-1. In constructor the enum instance mapping is added to the map. Additionally all required safety checks are performed to keep code robust.
+1. Map container is wrapped with additional static class. That enables referencing the map from constructor, and allows keeping the code straightforward and clean. Note this is done without compromising the information hiding principle.
+1. Static initializer calls `assertAllMapped` method that verifies mapping completeness. The method will throw on any inconsistency detected, for example when domain enum has been extended with a new instance for which mapping is missed in the REST enum.
+1. Constructor adds the enum instance mapping to the map. With that all safety checks are performed to keep code robust.
 
-After that transforming `Status` to `Reduced` using `valueOf()` method is just fun and guarantees *) to never return `null` at runtime.
+After that transforming `Status` to `Reduced` using `valueOf(Status)` method is just fun and guarantees *) to never return `null` at runtime.
 
 *) Ensure you write a test that initializes the enum to make all above verifications to work for you before you run into production.
