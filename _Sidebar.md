@@ -1,5 +1,8 @@
 ### Guide
-* [[Safe enum transforming]]
-** [[Simple tightly-coupled enum transforming]]
-** [[Loosely-coupled enum transforming]]
-* [[Model transforming]]
+1. [[Safe enum transforming]]
+ 1. [[Simple tightly-coupled enum transforming]]
+ 1. [[Loosely-coupled enum transforming]]
+1. [[Model transforming]]
+
+### About
+1. [[Project info]]
