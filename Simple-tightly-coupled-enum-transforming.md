@@ -32,4 +32,6 @@ public enum Status {
 
 Note the constructor implementation. It will throw `AssertionError` for null argument. Throwing an error is safer in case any bug would sneak out to the runtime, it will then fail fast more surely than when throwing exceptions that may be caught.
 
+See source code of [unit tests](../../tree/master/src/test/java/org/interstellarocean/terraforming/reduced) as examples, including [safety tests](../../tree/master/src/test/java/org/interstellarocean/terraforming/reduced/safety).
+
 Continue to [[Loosely-coupled enum transforming]]
