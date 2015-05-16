@@ -56,6 +56,6 @@ There are some significant enhancements, however:
 1. Static initializer calls `assertAllMapped` method that verifies mapping completeness. The method will throw on any inconsistency detected, for example when domain enum has been extended with a new instance for which mapping is missed in the REST enum.
 1. Constructor adds the enum instance mapping to the map. With that all safety checks are performed to keep code robust.
 
-After that transforming `Status` to `Reduced` using `valueOf(Status)` method is just fun and guarantees *) to never return `null` at runtime.
+With above enhancements transforming `Status` to `Reduced` using `valueOf(Status)` method is just fun and guarantees *) to never return `null` at runtime.
 
 *) Ensure you write a test that initializes the enum to make all above verifications to work for you before you run into production.
