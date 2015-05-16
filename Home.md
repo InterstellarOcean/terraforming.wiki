@@ -13,3 +13,7 @@ Available in [Maven Central Repository](http://search.maven.org/#artifactdetails
 This version includes safe enum transforming and standard programmatic model transformer interfaces.
 
 Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.1%7Cjar)
+
+# About
+This project is part of Interstellar Ocean Systems organization 
+<http://interstellarocean.org/>
