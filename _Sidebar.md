@@ -7,4 +7,4 @@
 ### [[Model transforming]]
 
 ## About
-* [[Project info]]
+* [[Project info|Home]]
