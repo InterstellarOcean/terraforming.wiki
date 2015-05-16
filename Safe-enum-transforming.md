@@ -9,4 +9,4 @@ Terraforming project provides utility supporting safe enum transforming and mapp
 See the guide to safe enum transforming:
 [[Simple tightly-coupled enum transforming]]
 
-See also [unit test sources](../../tree/master/src/test/java/org/interstellarocean/terraforming) for detailed examples.
+See also [unit test sources](../tree/master/src/test/java/org/interstellarocean/terraforming) for detailed examples.
