@@ -60,6 +60,6 @@ With above enhancements transforming `Status` to `Reduced` using `valueOf(Status
 
 *) Ensure you write a test that initializes the enum to make all above verifications to work for you before you run into production.
 
-See also source code of [unit tests](../../tree/master/src/test/java/org/interstellarocean/terraforming/reduced/separate) as examples, including [safety tests](../../tree/master/src/test/java/org/interstellarocean/terraforming/reduced/separate/safety).
+See also source code of [unit tests](../tree/master/src/test/java/org/interstellarocean/terraforming/reduced/separate) as examples, including [safety tests](../tree/master/src/test/java/org/interstellarocean/terraforming/reduced/separate/safety).
 
 Continue to [[String to enum transforming]]
