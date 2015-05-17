@@ -10,6 +10,9 @@ For above reason implementors are strongly discouraged [1] from using automated 
 
 ### See also:
 
-1. [Java Bean Mapping is wrong, let's fix it! @javatronic.fr](http://www.javatronic.fr/articles/2014/05/21/java_bean_mapping_is_wrong_lets_fix_it.html) - recommended way to use automated model transforming
-1. [Dozer vs Orika vs Manual @sokolenko.me](http://blog.sokolenko.me/2013/05/dozer-vs-orika-vs-manual.html) - comparison of automated and programmatic model transforming
-1. [Java Object to Object Mapper @javacodegeeks](http://www.javacodegeeks.com/2013/10/java-object-to-object-mapper.html) - list of automated model transforming libraries
+1. [Java Bean Mapping is wrong, let's fix it! @javatronic.fr](http://www.javatronic.fr/articles/2014/05/21/java_bean_mapping_is_wrong_lets_fix_it.html)  
+Recommended way to use automated model transforming
+1. [Dozer vs Orika vs Manual @sokolenko.me](http://blog.sokolenko.me/2013/05/dozer-vs-orika-vs-manual.html)  
+Comparison of automated and programmatic model transforming
+1. [Java Object to Object Mapper @javacodegeeks](http://www.javacodegeeks.com/2013/10/java-object-to-object-mapper.html)  
+List of automated model transforming libraries
