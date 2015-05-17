@@ -68,6 +68,8 @@ public class FooModelTransformerProvider implements ReflectionModelTransformerPr
 
 Use this class whenever you need to transform your model.
 
+> :exclamation: **Always** write an unit test for your model transformer. The libraries are full of surprises!
+
 ```java
 public class FooToDtoModelTransformer implements ToDtoModelTransformer<FooDomain, FooDto> {
 
