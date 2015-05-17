@@ -23,7 +23,7 @@ Add the library dependency to your project. Below example is for maven's `pom.xm
 ## Implement provider
 
 Provider handles the library. If needed, implement provider for each library you need to use, then switch libraries used by your model transformers with ease -- there will be no need to change implementation of your model transformer, if your are lucky.  
-However, if the other library supports more or less of your data model fields - change of implementation of your model transformer will be required: adjust builder's excluded fields list and add/remove fields to/from 'manual' transforming. See [Implement reflection model transformer](#Implement reflection model transformer) below for details.
+However, if the other library supports more or less of your data model fields - change of implementation of your model transformer will be required: adjust builder's excluded fields list and add/remove fields to/from 'manual' transforming. See [Implement reflection model transformer](#implement-reflection-model-transformer) below for details.
 
 ```java
 public class FooModelTransformerProvider implements ReflectionModelTransformerProvider {
