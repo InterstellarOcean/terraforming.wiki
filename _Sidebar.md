@@ -7,6 +7,8 @@
 1. [[Notes|Notes about enum transforming]]
  
 ### [[Model transforming]]
+1. [[Standard programmatic|Standard programmatic model transforming]]
+1. [[Automated with reflection|Reflection model transforming]]
 
 ## About
 * [[Project info|Home]]
