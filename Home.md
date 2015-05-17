@@ -1,3 +1,4 @@
+[![LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0-standalone.html)
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.interstellarocean/terraforming/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.interstellarocean/terraforming)
 [![Build Status](https://travis-ci.org/InterstellarOcean/terraforming.svg?branch=master)](https://travis-ci.org/InterstellarOcean/terraforming)
 [![Coverity Scan](https://scan.coverity.com/projects/5159/badge.svg)](https://scan.coverity.com/projects/5159)
