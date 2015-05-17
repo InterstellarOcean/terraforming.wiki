@@ -6,6 +6,8 @@
 [![Dependency Status](https://www.versioneye.com/user/projects/55585570b2ff6d7e5b000124/badge.svg)](https://www.versioneye.com/user/projects/55585570b2ff6d7e5b000124)
 [![Dependency Status](https://www.versioneye.com/java/org.interstellarocean:terraforming/badge.svg)](https://www.versioneye.com/java/org.interstellarocean:terraforming)
 [![Reference Status](https://www.versioneye.com/java/org.interstellarocean:terraforming/reference_badge.svg)](https://www.versioneye.com/java/org.interstellarocean:terraforming/references)
+[![Site Project Info](https://img.shields.io/badge/site-project--info-blue.svg)](http://terraforming.interstellarocean.org/v/1.0/project-info.html)
+[![Site Javadoc](https://img.shields.io/badge/site-Javadoc-blue.svg)](http://terraforming.interstellarocean.org/v/1.0/apidocs/)
 
 ## Latest news
 
