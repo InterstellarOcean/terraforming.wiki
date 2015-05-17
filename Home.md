@@ -1,7 +1,7 @@
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.interstellarocean/terraforming/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.interstellarocean/terraforming)
 [![Build Status](https://travis-ci.org/InterstellarOcean/terraforming.svg?branch=master)](https://travis-ci.org/InterstellarOcean/terraforming)
 [![Coverity Scan](https://scan.coverity.com/projects/5159/badge.svg)](https://scan.coverity.com/projects/5159)
-[![Coverage Status](https://coveralls.io/repos/InterstellarOcean/terraforming/badge.svg)](https://coveralls.io/r/InterstellarOcean/terraforming)
+[![Coverage Status](https://coveralls.io/repos/InterstellarOcean/terraforming/badge.svg?branch=master)](https://coveralls.io/r/InterstellarOcean/terraforming?branch=master)
 
 ## Latest news
 
