@@ -1,6 +1,7 @@
 Use of reflection or code generation libraries for transforming of larger data structures of the same field names is justified. If that's not the case stick to [[standard programmatic model transforming]].
 
 # Quick Start Guide
+
 This is a quick start guide to adoption of an example reflection model transforming library named `Foo`.  
 For real life implementations (using [dozer](http://dozer.sourceforge.net/), [orika](http://orika-mapper.github.io/orika-docs/) and [selma](http://www.selma-java.org/)), see [unit test examples](https://github.com/InterstellarOcean/terraforming/tree/master/src/test/java/org/interstellarocean/terraforming/model/refl).
 
@@ -9,7 +10,7 @@ For real life implementations (using [dozer](http://dozer.sourceforge.net/), [or
 
 ## Add project dependency
 
-Add library dependency to your project. Below example is for maven's `pom.xml`.
+Add the library dependency to your project. Below example is for maven's `pom.xml`.
 
 ```xml
 <dependency>
@@ -20,6 +21,9 @@ Add library dependency to your project. Below example is for maven's `pom.xml`.
 ```
 
 ## Implement provider
+
+Provider handles the library. If needed, implement provider for each library you need to use, then switch libraries used by your model transformers with ease -- there will be no need to change implementation of your model transformer, if your are lucky.  
+However, if the other library supports more or less of your data model fields - change of implementation of your model transformer will be required: adjust builder's excluded fields list and add/remove fields to/from 'manual' transforming. See [[#Implement reflection model transformer]] below for details.
 
 ```java
 public class FooModelTransformerProvider implements ReflectionModelTransformerProvider {
@@ -62,6 +66,8 @@ public class FooModelTransformerProvider implements ReflectionModelTransformerPr
 
 ## Implement reflection model transformer
 
+Use this class whenever you need to transform your model.
+
 ```java
 public class FooToDtoModelTransformer implements ToDtoModelTransformer<FooDomain, FooDto> {
 
@@ -97,3 +103,32 @@ public class FooToDtoModelTransformer implements ToDtoModelTransformer<FooDomain
 
 #### See also
 * [ReflectionModelTransformer](http://terraforming.interstellarocean.org/v/1.0/apidocs/index.html?org/interstellarocean/terraforming/reflection/ReflectionModelTransformer.html) javadoc
+
+## You'll need a factory
+
+Almost done, just add a factory to separate your reflection model transformers from provider(s) to make it easy to switch used library with another provider, when needed.
+
+```java
+public class FooReflectionModelTransformerFactory implements ReflectionModelTransformerFactory {
+
+	private final Collection<ReflectionModelTransformerProvider> providers;
+
+	@Inject // @Autowired, etc.
+	public FooReflectionModelTransformerFactory(Collection<ReflectionModelTransformerProvider> providers) {
+		this.providers = providers;
+	}
+
+	@Override
+	public <SOURCE, DESTINATION> ReflectionModelTransformerBuilder<SOURCE, DESTINATION> getBuilderFor(Class<?> library) {
+		ReflectionModelTransformerProvider reflectionModelTransformerProvider = providers.stream()
+				.filter(provider -> provider.provides(library))
+				.findFirst()
+				.get();
+		return reflectionModelTransformerProvider.builder();
+	}
+
+}
+```
+
+#### See also
+* [ReflectionModelTransformerFactory](http://terraforming.interstellarocean.org/v/1.0/apidocs/index.html?org/interstellarocean/terraforming/reflection/ReflectionModelTransformerFactory.html) javadoc
