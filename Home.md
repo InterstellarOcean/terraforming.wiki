@@ -11,16 +11,26 @@
 
 ## Latest news
 
+### Terraforming 1.0 released!
+##### May 18, 2015
+
+Enjoy easy and clean model transforming interfaces that makes your implementation robust and easy to maintain by separating it from 3rd party libraries.
+
+See the wiki for [[quick start|Model Transforming]] and [javadoc](http://terraforming.interstellarocean.org/v/1.0/apidocs/) for details. 
+
+Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C1.0%7Cjar)
 ### Terraforming 0.2 released!
 ##### May 11, 2015
+
 Added API supporting various reflection model transformer libraries.
 
 Check out the test/examples to see how easy it is to adopt a library and later change implementation effortless.
 
-Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.1%7Cjar)
+Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.2%7Cjar)
 
 ### Terraforming 0.1 released!
 ##### May 1, 2015
+
 This version includes safe enum transforming and standard programmatic model transformer interfaces.
 
 Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C0.1%7Cjar)
