@@ -18,7 +18,8 @@ A maintenance version 1.0.1 has been released. Includes a minor bugfix, checksty
 
 See [changelog](../issues?q=milestone%3A%22release+1.0.1+improvements%22+is%3Aissue+is%3Aclosed) for full details.
 
-Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C1.0%7Cjar)
+Available in [Maven Central Repository](http://search.maven.org/#artifactdetails%7Corg.interstellarocean%7Cterraforming%7C1.0.1%7Cjar)
+
 ### Terraforming 1.0 released!
 ##### May 18, 2015
 
